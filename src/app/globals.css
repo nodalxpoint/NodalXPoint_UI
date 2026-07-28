@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #14171f;
+}
+
+@theme {
+  --color-canvas: #faf9f6;      /* page background — warm off-white, not stark #fff */
+  --color-surface: #ffffff;     /* cards, panels, mega-menu, dropdowns */
+  --color-node: #2e3192;        /* primary brand indigo */
+  --color-node-soft: #4b4fcb;   /* lighter indigo — hover / secondary emphasis */
+  --color-signal: #0e9f6e;      /* secondary accent — data points, live figures */
+  --color-body: #14171f;        /* primary text on light bg */
+  --color-muted-ink: #6b7280;   /* secondary / description text */
+  --color-line: #e7e4dd;        /* hairline borders on light bg */
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-body);
+    overflow-x: hidden;
+  }
+}
+
+.node-grid {
+  background-image: radial-gradient(circle, rgba(46, 49, 146, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(20, 23, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 31, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Hero scroll-cue: an indigo line traveling top-to-bottom inside a track */
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.animate-scroll-line {
+  animation: scroll-line 1.8s ease-in-out infinite;
+}
+
+/* Soft ambient pulse for the signature "nodal point" node */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.animate-soft-pulse {
+  animation: soft-pulse 2.6s ease-in-out infinite;
+}
+::-webkit-scrollbar{
+  display: none;
+}
