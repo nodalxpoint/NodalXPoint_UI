@@ -1,21 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type React from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiCheck } from "react-icons/fi";
+import emailjs from "@emailjs/browser";
 
 export default function ContactForm() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 600));
+    setError("");
 
-    setLoading(false);
-    setSubmitted(true);
+    if (!formRef.current) return;
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      );
+
+      setSubmitted(true);
+      formRef.current.reset();
+    } catch (err) {
+      console.error("Email send error:", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   if (submitted) {
@@ -37,7 +56,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
+    <form ref={formRef} onSubmit={handleSubmit} className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label className="text-xs font-semibold uppercase tracking-widest text-muted-ink">
@@ -90,6 +109,8 @@ export default function ContactForm() {
           className="mt-2 w-full resize-none rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-body outline-none transition-colors duration-300 placeholder:text-muted-ink/60 focus:border-node"
         />
       </div>
+
+      {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
 
       <button
         type="submit"
