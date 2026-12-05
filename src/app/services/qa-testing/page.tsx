@@ -4,10 +4,10 @@ import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 import PageHero from "@/components/common/PageHero";
 import CTA from "@/components/sections/Home/cta"; 
-import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenceWhy";
-import TestingProcess from "@/components/sections/Services/QA-Testiong/TestingProcess";
-import QAServices from "@/components/sections/Services/QA-Testiong/QAServices";
-import ToolsTechnologies from "@/components/sections/Services/QA-Testiong/ToolsTechnologies";
+import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenanceWhy";
+import TestingProcess from "@/components/sections/Services/QA-Testing/TestingProcess";
+import QAServices from "@/components/sections/Services/QA-Testing/QAServices";
+import ToolsTechnologies from "@/components/sections/Services/QA-Testing/ToolsTechnologies";
 import ServiceFaq from "@/components/sections/Services/ServiceFaq";
 
 export default function QATestingAndSecurityPage() {

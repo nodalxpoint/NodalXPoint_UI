@@ -6,7 +6,7 @@ import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 import CTA from "@/components/sections/Home/cta";
 import SoftwareFaq from "@/components/sections/Services/SoftwareDevelopment/Softwarefaq";
-import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenceWhy";
+import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenanceWhy";
 import IndustryGrid from "@/components/sections/Services/IndustryGrid";
 
 import FeatureShowcase from "@/components/common/FeatureShowcase";

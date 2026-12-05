@@ -7,7 +7,7 @@ import Stats from "@/components/sections/Home/stats";
 
 import PageHero from "@/components/common/PageHero"; 
 import SectionHeader from "@/components/common/SectionBadge"; 
-import MaintenanceTech from "@/components/sections/Services/Maintenance/MaintenceTech"
+import MaintenanceTech from "@/components/sections/Services/Maintenance/MaintenanceTech"
 import { TECHNOLOGY_SERVICES } from "@/data/Technology";
 import TechnologyFaq from "@/components/sections/Technology/Technologyfaq";
 

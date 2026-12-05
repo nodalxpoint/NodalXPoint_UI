@@ -7,10 +7,10 @@ import Footer from "@/components/layout/Footer/Footer";
 import PageHero from "@/components/common/PageHero";
 import CTA from "@/components/sections/Home/cta";
 import ServiceFaq from "@/components/sections/Services/ServiceFaq";
-import BenefitsSection from "@/components/sections/Services/QA-Testiong/QA/Benefitssection";
-import ProcessSection from "@/components/sections/Services/QA-Testiong/QA/Processsection";
-import CapabilitiesToolsSection from "@/components/sections/Services/QA-Testiong/QA/Capabilitiestoolssection ";
-import OverviewSection from "@/components/sections/Services/QA-Testiong/QA/Overviewsection";
+import BenefitsSection from "@/components/sections/Services/QA-Testing/QA/Benefitssection";
+import ProcessSection from "@/components/sections/Services/QA-Testing/QA/Processsection";
+import CapabilitiesToolsSection from "@/components/sections/Services/QA-Testing/QA/CapabilitiesToolsSection";
+import OverviewSection from "@/components/sections/Services/QA-Testing/QA/Overviewsection";
 import { getQASubService } from "@/data/qa-services";
 
 export default function QASubServicePage({

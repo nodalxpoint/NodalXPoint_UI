@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build",
+    "build": "npm run build:quillschool && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:quillschool": "node scripts/build-quillschool.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

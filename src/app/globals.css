@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../../quillschool";
+@source not "../../public/quillschool";
 
 :root {
   --background: #faf9f6;

@@ -3,9 +3,9 @@ import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 import PageHero from "@/components/common/PageHero";
 import CTA from "@/components/sections/Home/cta";
-import MaintenanceFlow from "@/components/sections/Services/Maintenance/MaintenceFlow";
-import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenceWhy";
-import MaintenanceTech from "@/components/sections/Services/Maintenance/MaintenceTech";
+import MaintenanceFlow from "@/components/sections/Services/Maintenance/MaintenanceFlow";
+import MaintenanceWhy from "@/components/sections/Services/Maintenance/MaintenanceWhy";
+import MaintenanceTech from "@/components/sections/Services/Maintenance/MaintenanceTech";
 import MaintenanceGrid from "@/components/sections/Services/Maintenance/MaintenanceGrid";
 
 

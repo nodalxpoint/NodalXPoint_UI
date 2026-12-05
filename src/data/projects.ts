@@ -1,6 +1,6 @@
-import khilhat from "@/assests/e-com.webp";
-import schoolerp from "@/assests/erp.webp";
-import resturant from "@/assests/res.webp";
+import khilatImg from "@/assets/e-com.webp";
+import schoolerp from "@/assets/erp.webp";
+import restaurantImg from "@/assets/res.webp";
 import type { StaticImageData } from "next/image";
 
 export type Project = {
@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "TypeScript", "Java Spring Boot", "PostgreSQL"],
     gradient: "from-node/90 to-node-soft/70",
     url: "http://72.61.229.22/",
-    image: khilhat,
+    image: khilatImg,
   },
   {
     slug: "schoolerp",
@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "TypeScript", "Java Spring Boot", "PostgreSQL"],
     gradient: "from-node-soft/80 to-signal/60",
     url: "https://www.fusionpos.in/allinone",
-    image: resturant,
+    image: restaurantImg,
   },
 ];
 
