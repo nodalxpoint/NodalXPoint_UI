@@ -78,6 +78,11 @@ Rules:
 ### Deploying (Vercel)
 - The Vercel project connected to this repo serves nodalxpoint.com (production). Every push to `main` deploys to production, so run `npm run build` first. Framework preset Next.js, default build command (`npm run build`), default install (`npm install`), Root Directory empty, Output Directory default.
 - Env vars to set in Vercel (Settings → Environment Variables), needed by the contact form: `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` (same values as local `.env`). Redeploy after adding.
+- **Who can deploy (Vercel Hobby plan, private repo):** Vercel deploys a commit only if its **author** is the Vercel account owner, the **nodalxpoint** account (`nodalxpoint88@gmail.com`). Commits authored by anyone else (e.g. `Arishazmi4141`), or with a `Co-Authored-By:` line for anyone else, are **blocked**: "commit author did not have contributing access to the project on Vercel". Vercel checks only the latest commit.
+  - This repo has a local git identity for that (not global): `git config user.name "nodalxpoint"` and `git config user.email "nodalxpoint88@gmail.com"`. Check with `git config user.email` before committing; set it again after a fresh clone.
+  - Commit without co-author trailers. The account that runs `git push` does not matter; only the commit author does.
+  - If a pushed commit was blocked: fix the identity, then `git commit --allow-empty -m "Redeploy"` and push. The new latest commit deploys the whole tree.
+  - Check the result: `https://api.github.com/repos/nodalxpoint/NodalXPoint_UI/commits/<sha>/status` (`success` / `failure`; a blocked commit gets no status), or the Vercel dashboard.
 - Domain nodalxpoint.com is already attached to this project. QuillSchool is at nodalxpoint.com/quillschool.
 - Deployment status without a Vercel login: `https://api.github.com/repos/nodalxpoint/NodalXPoint_UI/commits/<sha>/status`. Build logs: Vercel dashboard.
 - Check after deploy: `/`, `/services`, `/contact`, `/quillschool`, `/quillschool/features`, `/quillschool/pricing`, `/quillschool/images/quillschool-dashboard.png`, `/nodal-Brochure.pdf`.
